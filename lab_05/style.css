@@ -1,100 +1,98 @@
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
-  color: #222;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
 }
 
 .header {
-  background: #2c3e50;
-  color: #fff;
-  padding: 20px;
-  text-align: center;
+    background: #2c3e50;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
 }
 
 .header h1 {
-  margin: 0;
-  font-size: 24px;
+    margin: 0;
+    font-size: 24px;
 }
 
 .container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
 .controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
 }
 
 .control {
-  padding: 10px;
-  font-size: 14px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  background: #fff;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
 }
 
 #search-input {
-  flex: 1 1 240px;
+    flex: 1 1 240px;
 }
 
 .counter {
-  color: #666;
-  font-size: 14px;
-  margin: 0 0 15px;
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 15px;
 }
 
 .product-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 15px;
+    display: grid;grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));gap: 15px;
 }
 
 .product-card {
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 15px;
-  transition: box-shadow 0.2s;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    transition: box-shadow 0.2s;
 }
 
 .product-card:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .product-name {
-  margin: 0 0 8px;
-  font-size: 16px;
+    margin: 0 0 8px;
+    font-size: 16px;
 }
 
 .product-category {
-  margin: 0 0 10px;
-  font-size: 13px;
-  color: #777;
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #777;
 }
 
 .product-price {
-  margin: 0;
-  font-size: 18px;
-  font-weight: bold;
-  color: #27ae60;
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #27ae60;
 }
 
 .empty-state {
-  text-align: center;
-  padding: 40px 0;
-  color: #999;
-  font-size: 16px;
+    text-align: center;
+    padding: 40px 0;
+    color: #999;
+    font-size: 16px;
 }
 
 .hidden {
-  display: none;
+    display: none;
 }
