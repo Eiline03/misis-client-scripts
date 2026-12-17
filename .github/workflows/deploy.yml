@@ -39,12 +39,12 @@ jobs:
 
           mkdir -p _site/final-project
 
-          cp final-project/index.html _site/final-project/
-          cp final-project/style.css _site/final-project/
-          cp -r final-project/js _site/final-project/
+          cp final-project/src/index.html _site/final-project/
+          cp final-project/src/style.css _site/final-project/
+          cp -r final-project/src/js _site/final-project/
 
-          if [ -d final-project/assets ]; then
-            cp -r final-project/assets _site/final-project/
+          if [ -d final-project/src/assets ]; then
+            cp -r final-project/src/assets _site/final-project/
           fi
 
           touch _site/.nojekyll
