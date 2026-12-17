@@ -15,12 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout
@@ -41,14 +37,34 @@ jobs:
               -exec cp {} "_site/$lab" \;
           done
 
+          mkdir -p _site/final-project
+
+          cp final-project/index.html _site/final-project/
+          cp final-project/style.css _site/final-project/
+          cp -r final-project/js _site/final-project/
+
+          if [ -d final-project/assets ]; then
+            cp -r final-project/assets _site/final-project/
+          fi
+
           touch _site/.nojekyll
           ls -R _site
 
-      - name: Upload labs as Pages artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages
           path: ./_site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
