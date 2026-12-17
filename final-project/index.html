@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Color Studio — лаборатория цвета</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <div class="brand">
+                COLOR STUDIO
+                <small>ЛАБОРАТОРИЯ ЦВЕТА<br>ДЛЯ ИНТЕРЬЕРА</small>
+            </div>
+            <nav aria-label="Разделы">
+                <button data-page="builder" class="active">◉ Конструктор палитр</button>
+                <button data-page="interior">⌂ Интерьерная примерочная</button>
+                <button data-page="library">♧ Мои палитры</button>
+            </nav>
+        </header>
+
+        <main>
+            <p id="notice" role="status" aria-live="polite"></p>
+
+            <!-- Конструктор палитр -->
+            <section id="builder" class="page">
+                <aside>
+                    <h2>Исходный цвет</h2>
+                    <form id="generate-form" novalidate>
+                        <div class="inline">
+                            <input type="color" id="base-picker" value="#8a9b7a" aria-label="Исходный цвет">
+                            <input id="hex" value="#8A9B7A" maxlength="7" aria-label="HEX-код">
+                        </div>
+                        <label for="harmony">Цветовая гармония</label>
+                        <select id="harmony">
+                            <option value="analogic">Аналоговая</option>
+                            <option value="monochrome">Монохромная</option>
+                            <option value="complement">Комплементарная</option>
+                            <option value="analogic-complement">Раздельно-комплементарная</option>
+                            <option value="triad">Триадная</option>
+                            <option value="quad">Тетрадная</option>
+                        </select>
+                        <button class="primary" id="generate">Создать палитру</button>
+                    </form>
+                    <hr>
+                    <button id="random">↝ Случайная палитра</button>
+                    <p class="muted">Пять оттенков для вашего интерьера.</p>
+                </aside>
+
+                <article>
+                    <h1>Создайте свою палитру</h1>
+                    <p class="lead">Подберите гармоничное сочетание цветов для интерьера.</p>
+                    <div id="builder-colors" class="swatches"></div>
+                    <div class="theory">
+                        <div class="wheel" aria-hidden="true"></div>
+                        <div>
+                            <h2 id="theory-title">Аналоговая гармония</h2>
+                            <p id="theory-text"></p>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button data-preview>Примерить в интерьере</button>
+                        <button class="primary" data-save>Сохранить палитру</button>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Интерьерная примерочная -->
+            <section id="interior" class="page" hidden>
+                <aside>
+                    <h2>Настройка сцены</h2>
+                    <label for="room">Помещение</label>
+                    <select id="room">
+                        <option value="living">Гостиная</option>
+                        <option value="bedroom">Спальня</option>
+                    </select>
+                    <div id="room-controls"></div>
+                    <hr>
+                    <h2>Правило 60/30/10</h2>
+                    <p>
+                        Основной цвет — около 60%, дополнительный — 30%, акцентный — 10%.
+                        Это ориентир, а не строгий закон.
+                    </p>
+                </aside>
+
+                <article>
+                    <h1>Примерьте палитру в интерьере</h1>
+                    <p class="lead">Распределите оттенки по элементам комнаты.</p>
+                    <div id="scene"></div>
+                    <div id="interior-colors" class="swatches compact"></div>
+                    <div class="actions">
+                        <button id="reset-room">Сбросить цвета</button>
+                        <button class="primary" data-save>Сохранить вариант</button>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Библиотека палитр -->
+            <section id="library" class="page" hidden>
+                <aside>
+                    <h2>Поиск и фильтры</h2>
+                    <label for="search">Название</label>
+                    <input id="search" placeholder="Найти палитру">
+
+                    <label for="filter">Категория</label>
+                    <select id="filter">
+                        <option value="all">Все</option>
+                    </select>
+
+                    <label for="sort">Сортировка</label>
+                    <select id="sort">
+                        <option value="new">Сначала новые</option>
+                        <option value="old">Сначала старые</option>
+                        <option value="name">По названию</option>
+                    </select>
+                    <hr>
+                    <p id="counter"></p>
+                    <button id="new-palette">＋ Создать новую палитру</button>
+                </aside>
+
+                <article>
+                    <h1>Сохранённые палитры</h1>
+                    <p class="lead">Ваша библиотека цветовых решений.</p>
+                    <div id="library-list" class="library-grid"></div>
+                </article>
+            </section>
+        </main>
+
+        <!-- Диалог сохранения -->
+        <dialog id="save-dialog" aria-labelledby="save-title">
+            <form id="save-form" novalidate>
+                <h2 id="save-title">Сохранить палитру</h2>
+                <label for="palette-name">Название</label>
+                <input id="palette-name" maxlength="60" required>
+                <label id="category-label" for="category">Категория</label>
+                <select id="category"></select>
+                <p id="save-error" role="alert"></p>
+                <div class="actions">
+                    <button type="button" id="cancel-save">Отмена</button>
+                    <button type="submit" id="save-submit" class="primary">Сохранить</button>
+                    <button type="submit" id="save-new" hidden>Сохранить как новую</button>
+                </div>
+            </form>
+        </dialog>
+
+        <footer>
+            COLOR STUDIO
+            <span>Цвет как инструмент создания пространства</span>
+        </footer>
+        <script type="module" src="js/app.js"></script>
+    </body>
+</html>

@@ -1,0 +1,579 @@
+:root {
+    --bg: #f7f3ed;
+    --ink: #302b24;
+    --olive: #535e38;
+    --line: #d5c9b9;
+    --muted: #756e61;
+    --panel: #f9f6f1;
+}
+
+/* Общие стили */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at 90% 0, #eae4d7 0, transparent 32%), var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, sans-serif;
+    min-height: 100vh;
+}
+
+header, main, footer {
+    max-width: 1450px;
+    margin: auto;
+    padding: 24px 4%;
+}
+
+header {
+    padding-bottom: 0;
+}
+
+/* Логотип и навигация */
+.brand {
+    font: clamp(28px, 4vw, 48px)/1.1 Georgia, serif;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.brand small {
+    font: 11px/1.6 system-ui, sans-serif;
+    letter-spacing: 3px;
+    border-left: 1px solid;
+    padding-left: 22px;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    flex: 1;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 8px 8px 0 0;
+    background: none;
+    white-space: nowrap;
+}
+
+nav button.active {
+    background: #eae0d2;
+    border-bottom-color: var(--olive);
+}
+
+/* Кнопки и поля ввода */
+button, input, select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    border: 1px solid #a69b83;
+    border-radius: 9px;
+    padding: 10px 15px;
+    background: transparent;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e9e3d6;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button.primary {
+    background: var(--olive);
+    color: white;
+    border-color: var(--olive);
+}
+
+button.primary:hover {
+    background: #414b2b;
+}
+
+input:not([type=color]), select {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fffaf6;
+    padding: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+input[type=color] {
+    width: 49px;
+    height: 44px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin: 18px 0 7px;
+}
+
+/* Типографика */
+h1, h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 3.8vw, 54px);
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+p {
+    margin: 8px 0 16px;
+}
+
+.lead {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Компоновка */
+.page {
+    display: grid;
+    grid-template-columns: minmax(230px, 280px) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.page[hidden], [hidden] {
+    display: none !important;
+}
+
+aside {
+    border: 1px solid var(--line);
+    padding: 22px;
+    border-radius: 15px;
+    background: #ffffff30;
+}
+
+aside button {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.inline {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 24px 0;
+}
+
+/* Карточки цветов */
+.swatches {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.swatch {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--panel);
+}
+
+.swatch input[type=color] {
+    display: block;
+    width: 100%;
+    height: clamp(105px, 15vw, 205px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.swatch input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.swatch input::-webkit-color-swatch {
+    border: 0;
+}
+
+.swatch input::-moz-color-swatch {
+    border: 0;
+}
+
+.swatch-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    gap: 3px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.swatch-bottom button {
+    border: 0;
+    padding: 4px;
+}
+
+/* Теоретическая справка */
+.theory {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 22px;
+    background: #eee7dc80;
+    margin: 26px 0;
+}
+
+.theory p {
+    margin: 0;
+}
+
+.wheel {
+    flex: none;
+    width: 110px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(
+        #e2c6a9, #c8bf90, #aab28c, #77865f, #6f8a7e,
+        #a1aeb0, #c6b3b0, #d9baaa, #e2c6a9
+    );
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+/* Интерьерная примерочная */
+.compact .swatch input[type=color] {
+    height: 65px;
+}
+
+#scene svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 15px;
+}
+
+.room-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.room-row select {
+    flex: 1;
+}
+
+.room-row span {
+    min-width: 65px;
+}
+
+/* Библиотека палитр */
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.palette-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px;
+    background: var(--panel);
+}
+
+.palette-card h2 {
+    overflow-wrap: anywhere;
+}
+
+.mini-colors {
+    display: flex;
+    gap: 4px;
+    margin: 14px 0;
+}
+
+.mini-colors span {
+    flex: 1;
+    height: 52px;
+    border-radius: 4px;
+}
+
+.palette-card .actions {
+    justify-content: flex-start;
+    gap: 6px;
+    margin: 10px 0 0;
+}
+
+.palette-card button {
+    font-size: 13px;
+    padding: 6px 9px;
+}
+
+/* Уведомления */
+#notice {
+    min-height: 24px;
+    margin: 0 0 12px;
+    color: var(--olive);
+}
+
+#notice.error, #save-error {
+    color: #a03928;
+}
+
+/* Диалог сохранения */
+dialog {
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--bg);
+    color: var(--ink);
+    width: min(440px, 92vw);
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: #302b2455;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid #66764c;
+    outline-offset: 3px;
+}
+
+/* Адаптация под планшеты */
+@media (max-width: 850px) {
+    .page {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+    aside {
+        order: 0;
+    }
+    nav button {
+        flex: 1 1 40%;
+        white-space: normal;
+    }
+    .swatch-bottom {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .brand small {
+        letter-spacing: 1px;
+    }
+    .theory {
+        padding: 15px;
+    }
+    .wheel {
+        width: 70px;
+    }
+}
+
+/* Адаптация под мобильные устройства */
+@media (max-width: 450px) {
+    header, main, footer {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+    .brand {
+        gap: 10px;
+    }
+    .brand small {
+        font-size: 9px;
+        padding-left: 10px;
+    }
+    .swatches {
+        gap: 4px;
+    }
+    .swatch-bottom {
+        font-size: 10px;
+        padding: 3px;
+    }
+    .actions button {
+        flex: 1;
+    }
+    .theory {
+        align-items: flex-start;
+    }
+    footer span {
+        display: none;
+    }
+}
+
+
+/* Дополнительная адаптация: узкие планшеты и смартфоны */
+.inline > input:not([type="color"]) {
+    flex: 1;
+    min-width: 0;
+}
+
+#generate-form > button {
+    width: 100%;
+    margin-top: 16px;
+    min-height: 44px;
+}
+
+.palette-card .actions {
+    flex-wrap: wrap;
+}
+
+.room-row {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+    header, main, footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .brand {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .brand small {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    nav {
+        gap: 6px;
+        margin-top: 18px;
+    }
+
+    nav button {
+        flex: 1 1 100%;
+        text-align: left;
+        min-height: 44px;
+    }
+
+    .page {
+        gap: 18px;
+    }
+
+    aside {
+        padding: 16px;
+    }
+
+    .swatches {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .swatch input[type="color"] {
+        height: clamp(72px, 22vw, 120px);
+    }
+
+    .swatch-bottom {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        font-size: 11px;
+        padding: 6px;
+    }
+
+    .swatch-bottom button {
+        min-width: 32px;
+        min-height: 32px;
+    }
+
+    .theory {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .wheel {
+        width: 56px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .actions button {
+        flex: 1 1 100%;
+        min-height: 44px;
+    }
+
+    .room-row span {
+        min-width: 0;
+    }
+
+    footer {
+        display: block;
+    }
+}
+
+@media (max-width: 360px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .swatches {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .swatch input[type="color"] {
+        height: 88px;
+    }
+
+    .library-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* HEX-код и кнопка копирования не должны обрезаться в узких карточках. */
+.swatch-bottom {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.swatch-bottom span {
+    white-space: nowrap;
+}
